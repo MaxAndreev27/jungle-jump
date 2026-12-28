@@ -141,4 +141,3 @@ func _physics_process(delta):
 func set_life(value):
 	life = value
 	life_changed.emit(life)
-

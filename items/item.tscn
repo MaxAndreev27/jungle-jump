@@ -51,7 +51,6 @@ collision_mask = 2
 script = ExtResource("1_yvon2")
 
 [node name="Sprite2d" type="Sprite2D" parent="." unique_id=185770924]
-texture_filter = 1
 texture = ExtResource("2_a6d1y")
 hframes = 5
 frame = 4
