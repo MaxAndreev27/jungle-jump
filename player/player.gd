@@ -9,10 +9,12 @@ signal died
 @export var climb_speed = 50
 @export var max_jumps = 2
 @export var double_jump_factor = 1.5
+@export var coyote_time = 0.1
 
 enum {IDLE, RUN, JUMP, HURT, DEAD, CLIMB}
 var state = IDLE
 var jump_count = 0
+var coyote_timer = 0.0
 var last_floor = false
 var is_on_ladder = false
 var life = 3: 
@@ -25,6 +27,7 @@ func reset(_position):
 	position = _position
 	show()
 	change_state(IDLE)
+	coyote_timer = 0.0
 	life = 3
 	
 func hurt():
@@ -64,17 +67,24 @@ func get_input():
 	if left:
 		velocity.x -= run_speed if state != CLIMB else run_speed / 3
 		$Sprite2d.flip_h = true
+	# Allow a short jump window after leaving a platform.
+	if jump and coyote_timer > 0.0 and not is_on_floor() and state != CLIMB:
+		$JumpSound.play()
+		change_state(JUMP)
+		velocity.y = jump_speed
+		coyote_timer = 0.0
 	# double jumping
-	if jump and state == JUMP and jump_count < max_jumps and jump_count > 0:
+	elif jump and state == JUMP and jump_count < max_jumps and jump_count > 0:
 		$JumpSound.play()
 		$AnimationPlayer.play("jump_up")
 		velocity.y = jump_speed / double_jump_factor
 		jump_count += 1
 	# only allow jumping when on the ground
-	if jump and is_on_floor():
+	elif jump and is_on_floor():
 		$JumpSound.play()
 		change_state(JUMP)
 		velocity.y = jump_speed
+		coyote_timer = 0.0
 	# IDLE transitions to RUN when moving
 	if state == IDLE and velocity.x != 0:
 		change_state(RUN)
@@ -114,6 +124,10 @@ func change_state(new_state):
 func _physics_process(delta):	
 	if state != CLIMB:
 		velocity.y += gravity * delta
+	if is_on_floor():
+		coyote_timer = coyote_time
+	else:
+		coyote_timer = maxf(coyote_timer - delta, 0.0)
 	get_input()
 	
 	move_and_slide()
