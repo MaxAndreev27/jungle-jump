@@ -103,6 +103,11 @@ frame = 5
 position = Vector2(-2, -8)
 shape = SubResource("RectangleShape2D_24npj")
 
+[node name="EdgeDetector" type="RayCast2D" parent="."]
+position = Vector2(13, -4)
+target_position = Vector2(0, 14)
+collision_mask = 1
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1225047275]
 libraries/ = SubResource("AnimationLibrary_3l8tb")
 autoplay = &"walk"

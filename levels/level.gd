@@ -20,6 +20,7 @@ func set_camera_limits():
 	var cell_size = $World.tile_set.tile_size
 	$Player/Camera2d.limit_left = (map_size.position.x - 5) * cell_size.x
 	$Player/Camera2d.limit_right = (map_size.end.x + 5) * cell_size.x
+	$Player/Camera2d.limit_bottom = map_size.end.y * cell_size.y
 
 func spawn_items():
 	var item_cells = $Items.get_used_cells(0)

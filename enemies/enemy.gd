@@ -6,6 +6,13 @@ extends CharacterBody2D
 var facing = 1
 
 func _physics_process(delta):
+	if is_on_floor():
+		# The ray probes for ground just ahead; it is too short to reach pit floors or spikes.
+		$EdgeDetector.position.x = facing * 13
+		$EdgeDetector.force_raycast_update()
+		if not $EdgeDetector.is_colliding():
+			facing *= -1
+
 	velocity.y += gravity * delta
 	velocity.x = facing * speed
 	$Sprite2D.flip_h = velocity.x > 0
