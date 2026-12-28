@@ -1,0 +1,30 @@
+name: Question / support
+description: Ask for help with setup or using the project.
+title: "[Question]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the README, support guidelines, and existing issues first. Do not include private information.
+  - type: input
+    id: godot-version
+    attributes:
+      label: Godot version
+      description: Which Godot version are you using?
+      placeholder: "4.8"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What do you need help with?
+      description: Explain what you are trying to do and where you are stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: Include relevant steps or error messages. Remove private information.
+    validations:
+      required: false
