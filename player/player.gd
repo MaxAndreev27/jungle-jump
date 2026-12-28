@@ -10,11 +10,13 @@ signal died
 @export var max_jumps = 2
 @export var double_jump_factor = 1.5
 @export var coyote_time = 0.1
+@export var invulnerability_time = 1.0
 
 enum {IDLE, RUN, JUMP, HURT, DEAD, CLIMB}
 var state = IDLE
 var jump_count = 0
 var coyote_timer = 0.0
+var invulnerability_timer = 0.0
 var last_floor = false
 var is_on_ladder = false
 var life = 3: 
@@ -28,10 +30,12 @@ func reset(_position):
 	show()
 	change_state(IDLE)
 	coyote_timer = 0.0
+	invulnerability_timer = 0.0
 	life = 3
 	
 func hurt():
-	if state != HURT:
+	if state != HURT and invulnerability_timer <= 0.0:
+		invulnerability_timer = invulnerability_time
 		$HurtSound.play()
 		change_state(HURT)
 	
@@ -106,7 +110,10 @@ func change_state(new_state):
 		HURT:
 			$AnimationPlayer.play("hurt")
 			velocity.y = -200
-			velocity.x = -100 * sign(velocity.x)
+			var knockback_direction = -sign(velocity.x)
+			if is_zero_approx(knockback_direction):
+				knockback_direction = -1.0 if not $Sprite2d.flip_h else 1.0
+			velocity.x = 100 * knockback_direction
 			life -= 1
 			await get_tree().create_timer(0.5).timeout
 			change_state(IDLE)
@@ -124,6 +131,7 @@ func change_state(new_state):
 func _physics_process(delta):	
 	if state != CLIMB:
 		velocity.y += gravity * delta
+	invulnerability_timer = maxf(invulnerability_timer - delta, 0.0)
 	if is_on_floor():
 		coyote_timer = coyote_time
 	else:
