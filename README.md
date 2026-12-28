@@ -1,5 +1,9 @@
 # Jungle Jump
 
+<p align="center">
+  <img src="assets/screenshots/2026-12-28_23-00.png" alt="Jungle Jump gameplay screenshot" width="900">
+</p>
+
 A 2D platformer built with Godot 4.8. Run, jump, climb ladders, collect items, avoid enemies and hazards, and reach the exit.
 
 ## Getting started
