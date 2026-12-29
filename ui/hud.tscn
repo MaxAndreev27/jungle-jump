@@ -56,3 +56,10 @@ stretch_mode = 5
 layout_mode = 2
 texture = ExtResource("2_8p2pc")
 stretch_mode = 5
+
+[node name="LevelLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Level 1 / 2"
+label_settings = SubResource("LabelSettings_767hu")
+horizontal_alignment = 1
+vertical_alignment = 1
