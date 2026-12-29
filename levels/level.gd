@@ -58,7 +58,7 @@ func set_score(value):
 	score = value
 	score_changed.emit(score)
 
-func _on_door_entered(body):
+func _on_door_entered(_body):
 	GameState.next_level()
 	
 func _on_player_died():

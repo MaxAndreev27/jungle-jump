@@ -66,10 +66,10 @@ func get_input():
 	# movement occurs in all states
 	velocity.x = 0
 	if right:
-		velocity.x += run_speed if state != CLIMB else run_speed / 3
+		velocity.x += run_speed if state != CLIMB else run_speed / 3.0
 		$Sprite2d.flip_h = false
 	if left:
-		velocity.x -= run_speed if state != CLIMB else run_speed / 3
+		velocity.x -= run_speed if state != CLIMB else run_speed / 3.0
 		$Sprite2d.flip_h = true
 	# Allow a short jump window after leaving a platform.
 	if jump and coyote_timer > 0.0 and not is_on_floor() and state != CLIMB:
