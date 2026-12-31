@@ -8,11 +8,13 @@ var title_screen = "res://ui/title.tscn"
 
 func restart():
 	current_level = 0
-	get_tree().call_deferred("change_scene_to_file", title_screen)
-	
+	Transition.change_scene(title_screen)
+
 func next_level():
+	if Transition.is_busy():
+		return
 	current_level += 1
 	if current_level <= num_levels:
-		get_tree().call_deferred("change_scene_to_file", game_scene)
+		Transition.change_scene(game_scene)
 	else:
 		restart()

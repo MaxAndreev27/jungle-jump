@@ -6,8 +6,7 @@
 [node name="MovingPlatform" type="Node2D" unique_id=2037330178]
 script = ExtResource("1_ll1pa")
 
-[node name="TileMap" type="TileMap" parent="." unique_id=2000807068]
+[node name="PlatformTiles" type="TileMapLayer" parent="."]
 tile_set = ExtResource("2_iov41")
 collision_animatable = true
-format = 2
-layer_0/tile_data = PackedInt32Array(0, 983040, 14, 1, 1114112, 14, 2, 1114112, 14, 3, 1245184, 14)
+tile_map_data = PackedByteArray("AAAAAAAAAAAPAA4AAAABAAAAAAARAA4AAAACAAAAAAARAA4AAAADAAAAAAATAA4AAAA=")

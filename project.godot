@@ -18,11 +18,18 @@ config/icon="res://player_icon.png"
 [autoload]
 
 GameState="*res://game_state.gd"
+Fx="*res://fx/fx.gd"
+Transition="*res://ui/transition.gd"
 
 [display]
 
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
 window/dpi/allow_hidpi=false
 
 [dotnet]
@@ -216,3 +223,13 @@ up={
 
 textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_s3tc_bptc=true
+viewport/hdr_2d=true
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+
+[shader_globals]
+
+wind={
+"type": "vec2",
+"value": Vector2(1, 0)
+}

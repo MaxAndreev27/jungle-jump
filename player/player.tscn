@@ -134,9 +134,6 @@ _data = {
 &"run": SubResource("Animation_p6ug0")
 }
 
-[sub_resource type="Gradient" id="Gradient_ad3dv"]
-colors = PackedColorArray(1, 0.874624, 0.466843, 1, 1, 0.87451, 0.466667, 0)
-
 [node name="Player" type="CharacterBody2D" unique_id=467022709]
 collision_layer = 2
 collision_mask = 13
@@ -158,8 +155,11 @@ shape = SubResource("RectangleShape2D_n57ph")
 libraries/ = SubResource("AnimationLibrary_qfvf6")
 
 [node name="Camera2d" type="Camera2D" parent="." unique_id=1964338388]
-zoom = Vector2(2.5, 2.5)
+zoom = Vector2(2, 2)
 limit_top = 0
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 6.5
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1537110091]
 stream = ExtResource("3_cfmin")
@@ -168,19 +168,3 @@ volume_db = -10.0
 [node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=1533082213]
 stream = ExtResource("3_wy6fc")
 volume_db = -10.0
-
-[node name="Dust" type="CPUParticles2D" parent="." unique_id=1273183682]
-position = Vector2(-2, 2.08165e-12)
-rotation = -1.5708
-emitting = false
-amount = 20
-lifetime = 0.45
-one_shot = true
-speed_scale = 2.0
-explosiveness = 0.7
-emission_shape = 3
-emission_rect_extents = Vector2(1, 6)
-gravity = Vector2(2.08165e-12, 2.08165e-12)
-initial_velocity_max = 10.0
-scale_amount_max = 3.0
-color_ramp = SubResource("Gradient_ad3dv")

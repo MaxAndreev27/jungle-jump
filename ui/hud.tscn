@@ -2,64 +2,74 @@
 
 [ext_resource type="Script" uid="uid://bewt1sdxtbgch" path="res://ui/hud.gd" id="1_40a36"]
 [ext_resource type="FontFile" uid="uid://buosaulgdl55e" path="res://assets/Kenney Thick.ttf" id="1_fc024"]
-[ext_resource type="Texture2D" uid="uid://tgmnul8ympk7" path="res://assets/heart.png" id="2_8p2pc"]
+[ext_resource type="Texture2D" path="res://assets/ui/heart_pixel.png" id="2_heart"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_767hu"]
+[sub_resource type="LabelSettings" id="LabelSettings_score"]
 font = ExtResource("1_fc024")
-font_size = 48
-outline_size = 16
-outline_color = Color(0, 0, 0, 1)
+font_size = 20
+outline_size = 6
+outline_color = Color(0.06, 0.07, 0.1, 0.95)
+shadow_size = 2
+shadow_color = Color(0.04, 0.05, 0.08, 0.55)
+shadow_offset = Vector2(1, 2)
 
-[node name="HUD" type="MarginContainer" unique_id=834436034]
+[sub_resource type="LabelSettings" id="LabelSettings_level"]
+font = ExtResource("1_fc024")
+font_size = 13
+outline_size = 4
+outline_color = Color(0.06, 0.07, 0.1, 0.9)
+font_color = Color(0.94, 0.96, 0.86, 0.96)
+
+[node name="HUD" type="MarginContainer"]
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
-theme_override_constants/margin_left = 50
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 50
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 0
 script = ExtResource("1_40a36")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=295740209]
+[node name="TopRow" type="HBoxContainer" parent="."]
 layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="Score" type="Label" parent="HBoxContainer" unique_id=338438759]
+[node name="Score" type="Label" parent="TopRow"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_score")
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="TopRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "100"
-label_settings = SubResource("LabelSettings_767hu")
-
-[node name="LifeCounter" type="HBoxContainer" parent="HBoxContainer" unique_id=979545286]
-layout_mode = 2
-
-[node name="L1" type="TextureRect" parent="HBoxContainer/LifeCounter" unique_id=1503119995]
-layout_mode = 2
-texture = ExtResource("2_8p2pc")
-stretch_mode = 5
-
-[node name="L2" type="TextureRect" parent="HBoxContainer/LifeCounter" unique_id=239177042]
-layout_mode = 2
-texture = ExtResource("2_8p2pc")
-stretch_mode = 5
-
-[node name="L3" type="TextureRect" parent="HBoxContainer/LifeCounter" unique_id=41272419]
-layout_mode = 2
-texture = ExtResource("2_8p2pc")
-stretch_mode = 5
-
-[node name="L4" type="TextureRect" parent="HBoxContainer/LifeCounter" unique_id=435695606]
-layout_mode = 2
-texture = ExtResource("2_8p2pc")
-stretch_mode = 5
-
-[node name="L5" type="TextureRect" parent="HBoxContainer/LifeCounter" unique_id=913467532]
-layout_mode = 2
-texture = ExtResource("2_8p2pc")
-stretch_mode = 5
-
-[node name="LevelLabel" type="Label" parent="."]
-layout_mode = 2
 text = "Level 1 / 2"
-label_settings = SubResource("LabelSettings_767hu")
+label_settings = SubResource("LabelSettings_level")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Hearts" type="HBoxContainer" parent="TopRow"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="L1" type="TextureRect" parent="TopRow/Hearts"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+texture = ExtResource("2_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="L2" type="TextureRect" parent="TopRow/Hearts"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+texture = ExtResource("2_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="L3" type="TextureRect" parent="TopRow/Hearts"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+texture = ExtResource("2_heart")
+expand_mode = 1
+stretch_mode = 5

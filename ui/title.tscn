@@ -1,132 +1,51 @@
 [gd_scene format=3 uid="uid://dfc4qk6t8nfbo"]
 
 [ext_resource type="Script" uid="uid://c0fyhqvlyvj7v" path="res://ui/title.gd" id="1_4hio6"]
-[ext_resource type="Texture2D" uid="uid://elfqj4ni4jxs" path="res://assets/environment/back.png" id="1_sq170"]
-[ext_resource type="Texture2D" uid="uid://c74m2qnljojh0" path="res://assets/environment/middle.png" id="2_40dno"]
-[ext_resource type="FontFile" uid="uid://buosaulgdl55e" path="res://assets/Kenney Thick.ttf" id="3_175md"]
-[ext_resource type="AudioStream" uid="uid://cc3xlhl6piq6u" path="res://assets/audio/Intro Theme.ogg" id="5_12xq0"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_fg.png" id="3_fg"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_ledge.png" id="4_ledge"]
+[ext_resource type="Texture2D" uid="uid://lqals8v555pu" path="res://assets/player_sheet.png" id="5_hero"]
+[ext_resource type="FontFile" uid="uid://buosaulgdl55e" path="res://assets/Kenney Thick.ttf" id="6_font"]
+[ext_resource type="AudioStream" uid="uid://cc3xlhl6piq6u" path="res://assets/audio/Intro Theme.ogg" id="7_music"]
+[ext_resource type="Shader" path="res://shaders/wind.gdshader" id="8_wind"]
+[ext_resource type="Texture2D" path="res://assets/fx/firefly.png" id="9_firefly"]
+[ext_resource type="Texture2D" path="res://assets/fx/leaf.png" id="10_leaf"]
+[ext_resource type="Environment" path="res://assets/environment/glow_environment.tres" id="11_env"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_wjyqb"]
-font = ExtResource("3_175md")
-font_size = 72
-outline_size = 16
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("6_font")
+font_size = 44
+font_color = Color(1, 0.985, 0.93, 1)
+outline_size = 10
+outline_color = Color(0.055, 0.075, 0.1, 1)
+shadow_size = 5
+shadow_color = Color(0.04, 0.06, 0.09, 0.55)
+shadow_offset = Vector2(2, 5)
 
-[sub_resource type="LabelSettings" id="LabelSettings_j5j8c"]
-font = ExtResource("3_175md")
-font_size = 48
-outline_size = 16
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_message"]
+font = ExtResource("6_font")
+font_size = 18
+font_color = Color(1, 0.98, 0.9, 1)
+outline_size = 5
+outline_color = Color(0.055, 0.075, 0.1, 1)
+shadow_size = 2
+shadow_color = Color(0.04, 0.06, 0.09, 0.5)
+shadow_offset = Vector2(1, 3)
 
-[sub_resource type="Animation" id="Animation_dw3jk"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Title:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(216, -118)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Message:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("TextureRect:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TextureRect2:modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wind"]
+shader = ExtResource("8_wind")
+shader_parameter/strength = 1.8
+shader_parameter/speed = 1.2
 
-[sub_resource type="Animation" id="Animation_47m24"]
-resource_name = "intro"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Title:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(216, -118), Vector2(216, 282)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Message:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("TextureRect:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TextureRect2:modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
+[sub_resource type="Gradient" id="Gradient_fireflies"]
+offsets = PackedFloat32Array(0, 0.18, 0.78, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_8euf7"]
-_data = {
-&"RESET": SubResource("Animation_dw3jk"),
-&"intro": SubResource("Animation_47m24")
-}
+[sub_resource type="Gradient" id="Gradient_leaves"]
+offsets = PackedFloat32Array(0, 0.15, 0.85, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.8, 1, 1, 1, 0.8, 1, 1, 1, 0)
 
-[node name="Title" type="Control" unique_id=56817562]
+[node name="Title" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,58 +54,116 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4hio6")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1189218291]
-layout_mode = 0
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_sq170")
-stretch_mode = 6
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 0
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=1645090158]
-layout_mode = 0
-offset_left = -29.0
-offset_top = 296.0
-offset_right = 1178.0
-offset_bottom = 664.0
-texture = ExtResource("2_40dno")
-stretch_mode = 1
+[node name="Ledge" type="Sprite2D" parent="."]
+position = Vector2(112, 316)
+texture = ExtResource("4_ledge")
 
-[node name="Title" type="Label" parent="." unique_id=1559834593]
+[node name="Hero" type="Node2D" parent="."]
+position = Vector2(112, 276)
+
+[node name="Sprite" type="Sprite2D" parent="Hero"]
+scale = Vector2(2, 2)
+texture = ExtResource("5_hero")
+hframes = 19
+frame = 7
+
+[node name="Leaves" type="CPUParticles2D" parent="."]
+position = Vector2(320, 180)
+z_index = 2
+amount = 7
+lifetime = 12.0
+preprocess = 8.0
+lifetime_randomness = 0.4
+texture = ExtResource("10_leaf")
+emission_shape = 3
+emission_rect_extents = Vector2(330, 190)
+direction = Vector2(0.3, 1)
+spread = 35.0
+gravity = Vector2(5, 9)
+initial_velocity_min = 7.0
+initial_velocity_max = 17.0
+angular_velocity_min = -70.0
+angular_velocity_max = 70.0
+scale_amount_min = 0.5
+scale_amount_max = 0.9
+color = Color(0.86, 0.96, 0.78, 0.7)
+color_ramp = SubResource("Gradient_leaves")
+
+[node name="Foreground" type="TextureRect" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -360.0
-offset_top = -442.0
-offset_right = 360.0
-offset_bottom = -358.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Jungle Jump"
-label_settings = SubResource("LabelSettings_wjyqb")
+mouse_filter = 2
+texture = ExtResource("3_fg")
+expand_mode = 1
+stretch_mode = 0
+material = SubResource("ShaderMaterial_wind")
 
-[node name="Message" type="Label" parent="." unique_id=505241049]
-layout_mode = 0
-anchor_left = 0.5
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 56.0
+offset_bottom = 116.0
+grow_horizontal = 2
+text = "Jungle Jump"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -320.0
-offset_top = -75.0
-offset_right = 320.0
+offset_top = -48.0
+offset_bottom = -22.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Press Space to play"
-label_settings = SubResource("LabelSettings_j5j8c")
+label_settings = SubResource("LabelSettings_message")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1703384774]
-libraries/ = SubResource("AnimationLibrary_8euf7")
-autoplay = &"intro"
+[node name="Fireflies" type="CPUParticles2D" parent="."]
+position = Vector2(320, 180)
+z_index = 3
+amount = 22
+lifetime = 9.0
+preprocess = 8.0
+lifetime_randomness = 0.5
+texture = ExtResource("9_firefly")
+emission_shape = 3
+emission_rect_extents = Vector2(330, 190)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -3)
+initial_velocity_min = 4.0
+initial_velocity_max = 14.0
+scale_amount_min = 0.55
+scale_amount_max = 1.05
+color = Color(1.45, 1.2, 0.62, 0.9)
+color_ramp = SubResource("Gradient_fireflies")
 
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1412573009]
-stream = ExtResource("5_12xq0")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("11_env")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_music")
 autoplay = true

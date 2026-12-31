@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btfwhyqgjvqyy"]
 
 [ext_resource type="Texture2D" uid="uid://ldtssxu78xc3" path="res://assets/environment/props.png" id="1_rn4vl"]
+[ext_resource type="Script" path="res://items/door.gd" id="2_door"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hs17"]
 size = Vector2(20, 32)
@@ -8,6 +9,7 @@ size = Vector2(20, 32)
 [node name="Door" type="Area2D" unique_id=2016944829]
 collision_layer = 8
 collision_mask = 2
+script = ExtResource("2_door")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1463348477]
 texture = ExtResource("1_rn4vl")

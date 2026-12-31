@@ -2,32 +2,48 @@
 
 [ext_resource type="Texture2D" uid="uid://elfqj4ni4jxs" path="res://assets/environment/back.png" id="2_nql8w"]
 [ext_resource type="Texture2D" uid="uid://c74m2qnljojh0" path="res://assets/environment/middle.png" id="3_ttnru"]
+[ext_resource type="Texture2D" path="res://assets/environment/near_jungle.png" id="4_near"]
 [ext_resource type="PackedScene" uid="uid://0tbyjmgrxf4g" path="res://player/player.tscn" id="7_nh1qx"]
 
 [node name="level_bug" type="Node2D" unique_id=1163715835]
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1802788959]
+[node name="Background" type="Node2D" parent="."]
+z_index = -5
 
-[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1487078849]
-motion_scale = Vector2(0.2, 1)
+[node name="SkyParallax" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.07, 0)
+scroll_offset = Vector2(0, -15)
+repeat_size = Vector2(384, 0)
+repeat_times = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1582775224]
-scale = Vector2(1.5, 1.5)
+[node name="Sky" type="Sprite2D" parent="Background/SkyParallax"]
+position = Vector2(160, 90)
 texture = ExtResource("2_nql8w")
 centered = false
 
-[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground" unique_id=127561139]
-motion_scale = Vector2(0.6, 2.08165e-12)
-motion_mirroring = Vector2(880, 2.08165e-12)
+[node name="MidParallax" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.24, 0)
+scroll_offset = Vector2(0, -20)
+repeat_size = Vector2(176, 0)
+repeat_times = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2" unique_id=464810279]
-texture_repeat = 3
-position = Vector2(438, 243)
+[node name="Jungle" type="Sprite2D" parent="Background/MidParallax"]
+position = Vector2(160, 90)
+modulate = Color(0.92, 0.98, 0.95, 1)
 texture = ExtResource("3_ttnru")
-region_enabled = true
-region_rect = Rect2(2.08165e-12, 2.08165e-12, 880, 368)
+centered = false
+
+[node name="NearParallax" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.42, 0)
+scroll_offset = Vector2(0, 35)
+repeat_size = Vector2(384, 0)
+repeat_times = 3
+
+[node name="Jungle" type="Sprite2D" parent="Background/NearParallax"]
+position = Vector2(160, 90)
+modulate = Color(0.84, 0.94, 0.9, 1)
+texture = ExtResource("4_near")
+centered = false
 
 [node name="Player" parent="." unique_id=453055949 instance=ExtResource("7_nh1qx")]
 position = Vector2(215, 94)
-
-[connection signal="died" from="Player" to="." method="_on_player_died"]
