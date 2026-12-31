@@ -82,6 +82,49 @@ func hurt() -> void:
 		change_state(HURT)
 
 
+func fall_into_pit(respawn_position: Vector2) -> void:
+	if state == DEAD:
+		return
+	$HurtSound.play()
+	life -= 1
+	if life <= 0:
+		change_state(DEAD)
+		return
+	_respawn_at(respawn_position)
+
+
+func _respawn_at(respawn_position: Vector2) -> void:
+	global_position = respawn_position
+	velocity = Vector2.ZERO
+	jump_count = 0
+	coyote_timer = 0.0
+	is_on_ladder = false
+	invulnerability_timer = invulnerability_time
+	_lookahead = 0.0
+	_shake_strength = 0.0
+	_shake_time = 0.0
+	_shake_duration = 0.0
+	_run_dust_timer = 0.0
+	_was_invulnerable = false
+	if _squash_tween and _squash_tween.is_valid():
+		_squash_tween.kill()
+	if _flash_tween and _flash_tween.is_valid():
+		_flash_tween.kill()
+	if _sprite:
+		_sprite.modulate = Color.WHITE
+		_sprite.scale = Vector2.ONE
+		if _fx_material:
+			_fx_material.set_shader_parameter("flash", 0.0)
+			_fx_material.set_shader_parameter("dissolve", 0.0)
+	if _camera:
+		_camera.offset = Vector2.ZERO
+		_camera.reset_smoothing()
+	show()
+	change_state(IDLE)
+	Fx.leaves(global_position + Vector2(0.0, -14.0), Color(0.9, 1.0, 0.82, 1.0))
+	_camera_shake(3.0, 0.2)
+
+
 func get_input() -> void:
 	if state == HURT:
 		return  # don't allow movement during hurt state

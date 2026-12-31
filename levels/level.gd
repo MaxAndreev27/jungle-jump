@@ -9,6 +9,7 @@ var door_scene = load("res://items/door.tscn")
 
 var _wind_time := 0.0
 var _door_entered := false
+var _fall_limit_y := 0.0
 
 
 func _ready():
@@ -44,6 +45,7 @@ func set_camera_limits():
 	camera.limit_right = (map_size.end.x + 5) * cell_size.x
 	camera.limit_bottom = map_size.end.y * cell_size.y
 	camera.limit_top = 0
+	_fall_limit_y = camera.limit_bottom + cell_size.y * 2.0
 
 
 func _layout_viewport() -> void:
@@ -194,6 +196,16 @@ func _process(delta: float) -> void:
 	_wind_time += delta
 	var gust := Vector2(0.78 + sin(_wind_time * 0.72) * 0.2 + sin(_wind_time * 1.83) * 0.08, 0.0)
 	RenderingServer.global_shader_parameter_set("wind", gust)
+
+
+func _physics_process(_delta: float) -> void:
+	if _fall_limit_y <= 0.0:
+		return
+	var player := get_node_or_null("Player")
+	if player == null or player.state == player.DEAD:
+		return
+	if player.global_position.y > _fall_limit_y:
+		player.fall_into_pit($SpawnPoint.global_position)
 
 
 func _on_item_picked_up():
