@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://lqals8v555pu" path="res://assets/player_sheet.png" id="5_hero"]
 [ext_resource type="FontFile" uid="uid://buosaulgdl55e" path="res://assets/Kenney Thick.ttf" id="6_font"]
 [ext_resource type="AudioStream" uid="uid://cc3xlhl6piq6u" path="res://assets/audio/Intro Theme.ogg" id="7_music"]
-[ext_resource type="Shader" path="res://shaders/wind.gdshader" id="8_wind"]
+[ext_resource type="Shader" path="res://shaders/title_backdrop.gdshader" id="8_backdrop"]
+[ext_resource type="Shader" path="res://shaders/title_foreground.gdshader" id="9_foreground"]
 [ext_resource type="Texture2D" path="res://assets/fx/firefly.png" id="9_firefly"]
 [ext_resource type="Texture2D" path="res://assets/fx/leaf.png" id="10_leaf"]
 [ext_resource type="Environment" path="res://assets/environment/glow_environment.tres" id="11_env"]
@@ -32,10 +33,18 @@ shadow_size = 2
 shadow_color = Color(0.04, 0.06, 0.09, 0.5)
 shadow_offset = Vector2(1, 3)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_backdrop"]
+shader = ExtResource("8_backdrop")
+shader_parameter/view_size = Vector2(640, 360)
+shader_parameter/tex_size = Vector2(640, 360)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wind"]
-shader = ExtResource("8_wind")
+shader = ExtResource("9_foreground")
+shader_parameter/view_size = Vector2(640, 360)
+shader_parameter/tex_size = Vector2(640, 360)
 shader_parameter/strength = 1.8
 shader_parameter/speed = 1.2
+shader_parameter/mouse_shift = 0.0
 
 [sub_resource type="Gradient" id="Gradient_fireflies"]
 offsets = PackedFloat32Array(0, 0.18, 0.78, 1)
@@ -62,6 +71,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+material = SubResource("ShaderMaterial_backdrop")
 texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 0

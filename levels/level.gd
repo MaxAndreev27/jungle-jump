@@ -19,6 +19,8 @@ func _ready():
 	$Decor.populate($World, $Items, level_number)
 	$Player.reset($SpawnPoint.position)
 	set_camera_limits()
+	_layout_viewport()
+	get_viewport().size_changed.connect(_layout_viewport)
 	spawn_items()
 	create_ladders()
 
@@ -42,6 +44,32 @@ func set_camera_limits():
 	camera.limit_right = (map_size.end.x + 5) * cell_size.x
 	camera.limit_bottom = map_size.end.y * cell_size.y
 	camera.limit_top = 0
+
+
+func _layout_viewport() -> void:
+	var view_size := get_viewport_rect().size
+	var camera := get_node_or_null("Player/Camera2d") as Camera2D
+	var zoom := camera.zoom if camera else Vector2(2.0, 2.0)
+	var parallax_anchor := view_size * 0.5 / zoom
+	for path in [
+		"Background/SkyParallax/Sky",
+		"Background/MidParallax/Jungle",
+		"Background/NearParallax/Jungle",
+		"ForegroundParallax/Leaves",
+	]:
+		var sprite := get_node_or_null(path) as Sprite2D
+		if sprite:
+			sprite.position = parallax_anchor
+
+	var center := view_size * 0.5
+	var leaves := get_node_or_null("Atmosphere/Leaves") as CPUParticles2D
+	if leaves:
+		leaves.position = center
+		leaves.emission_rect_extents = Vector2(view_size.x * 0.5 + 15.0, view_size.y * 0.5 + 10.0)
+	var fireflies := get_node_or_null("Atmosphere/Fireflies") as CPUParticles2D
+	if fireflies:
+		fireflies.position = center
+		fireflies.emission_rect_extents = Vector2(view_size.x * 0.5 + 10.0, view_size.y * 0.5 + 10.0)
 
 
 func spawn_items():
