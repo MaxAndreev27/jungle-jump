@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://dccx57m6faqt2"]
 
-[ext_resource type="Script" uid="uid://ccifxj66noosv" path="res://levels/moving_platform.gd" id="1_ll1pa"]
+[ext_resource type="Script" path="res://levels/moving_platform.gd" id="1_ll1pa"]
 [ext_resource type="TileSet" uid="uid://dhxw3f8l2saqn" path="res://assets/tilesets/tiles_world.tres" id="2_iov41"]
 
-[node name="MovingPlatform" type="Node2D" unique_id=2037330178]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(64, 16)
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=2037330178]
 script = ExtResource("1_ll1pa")
 
 [node name="PlatformTiles" type="TileMapLayer" parent="."]
+collision_enabled = false
 tile_set = ExtResource("2_iov41")
-collision_animatable = true
 tile_map_data = PackedByteArray("AAAAAAAAAAAPAA4AAAABAAAAAAARAA4AAAACAAAAAAARAA4AAAADAAAAAAATAA4AAAA=")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 8)
+shape = SubResource("RectangleShape2D_platform")
