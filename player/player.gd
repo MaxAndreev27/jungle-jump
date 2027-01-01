@@ -134,8 +134,9 @@ func get_input() -> void:
 	var up = Input.is_action_pressed("up")
 	var down = Input.is_action_pressed("down")
 
-	# climbing ladder
-	if up and state != CLIMB and is_on_ladder:
+	# climbing ladder (jumping takes priority over grabbing the ladder)
+	var jump_held = Input.is_action_pressed("jump")
+	if up and state != CLIMB and is_on_ladder and not jump_held and velocity.y >= 0.0:
 		change_state(CLIMB)
 	if state == CLIMB:
 		if up:
@@ -173,6 +174,13 @@ func get_input() -> void:
 		_on_jump(true)
 	# only allow jumping when on the ground
 	elif jump and is_on_floor():
+		$JumpSound.play()
+		change_state(JUMP)
+		velocity.y = jump_speed
+		coyote_timer = 0.0
+		_on_jump(false)
+	# jump off a ladder while climbing
+	elif jump and state == CLIMB:
 		$JumpSound.play()
 		change_state(JUMP)
 		velocity.y = jump_speed
